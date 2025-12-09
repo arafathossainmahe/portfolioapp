@@ -15,7 +15,8 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
   final ScrollController _scrollController = ScrollController();
-  final GlobalKey _projectsKey = GlobalKey(); // Add this key
+  final GlobalKey _projectsKey = GlobalKey();
+  final GlobalKey _contactKey = GlobalKey();
   final List<String> skills = const ['ইন্টারমিডিয়েট লেভেলের ফ্লাটার ডেভেলপার', 'REST API ইন্টিগ্রেশন (HTTP/Dio)', 'গুগল ফায়ারবেস (Authentication, Firestore)', 'UI/UX ডিজাইনিং (Sleek and Simple)'];
 
   @override
@@ -34,11 +35,11 @@ class _HomeState extends State<Home> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            HeroSection(scrollController: _scrollController, projectsKey: _projectsKey),
+            HeroSection(scrollController: _scrollController, projectsKey: _projectsKey, contactKey: _contactKey),
             AboutSection(),
             Container(key: _projectsKey, child: ProjectsSection()),
             SkillsSection(),
-            ContactSection(),
+            Container(key: _contactKey, child: ContactSection()),
           ],
         ),
       ),

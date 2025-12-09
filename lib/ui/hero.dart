@@ -6,19 +6,33 @@ const IconData arrowDownIcon = Icons.keyboard_arrow_down_rounded;
 class HeroSection extends StatelessWidget {
   final ScrollController? scrollController;
   final GlobalKey? projectsKey;
+  final GlobalKey? contactKey;
 
-  const HeroSection({super.key, this.scrollController, this.projectsKey});
+  const HeroSection({super.key, this.scrollController, this.projectsKey, this.contactKey});
+
 
   void _scrollToProjects(BuildContext context) {
-    if (scrollController != null && projectsKey?.currentContext != null) {
-      final RenderBox renderBox = projectsKey!.currentContext!.findRenderObject() as RenderBox;
+    _scrollToSection(context, projectsKey);
+  }
+
+  void _scrollToContact(BuildContext context) {
+    _scrollToSection(context, contactKey);
+  }
+
+  void _scrollToSection(BuildContext context, GlobalKey? key) {
+    if (scrollController != null && key?.currentContext != null) {
+      final RenderBox renderBox =
+      key!.currentContext!.findRenderObject() as RenderBox;
       final position = renderBox.localToGlobal(Offset.zero).dy;
       final scrollOffset = position + scrollController!.offset - kToolbarHeight - 32;
 
-      scrollController!.animateTo(scrollOffset, duration: const Duration(milliseconds: 800), curve: Curves.easeInOut);
+      scrollController!.animateTo(
+        scrollOffset,
+        duration: const Duration(milliseconds: 800),
+        curve: Curves.easeInOut,
+      );
     }
   }
-
   // --- Responsive Sizing Helper ---
   // Calculates font size based on screen width (Mobile-first approach)
   double _getResponsiveTitleSize(BuildContext context) {
@@ -175,9 +189,7 @@ class HeroSection extends StatelessWidget {
                         _BorderedButton(
                           label: "Get in Touch",
                           href: "#contact",
-                          onPressed: () {
-                            debugPrint("Navigating to Contact Section...");
-                          },
+                          onPressed: () => _scrollToContact(context),
                         ),
                       ],
                     ),
