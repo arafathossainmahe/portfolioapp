@@ -50,7 +50,7 @@ class _NavigationBarState extends State<NavigationBar1> {
             child: Container(
               height: 64, // h-16
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.8), // bg-white/80
+                color: Colors.white.withValues(alpha: 0.8), // bg-white/80
                 border: const Border(
                   bottom: BorderSide(
                     color: Color(0xFFe5e7eb), // border-gray-200

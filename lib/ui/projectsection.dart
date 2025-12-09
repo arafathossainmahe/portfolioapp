@@ -177,7 +177,7 @@ class _ProjectCardState extends State<ProjectCard> {
           borderRadius: BorderRadius.circular(16.0), // rounded-xl
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(_isHovering ? 0.2 : 0.1),
+              color: Colors.black.withValues(alpha: _isHovering ? 0.2 : 0.1),
               // shadow-lg / hover:shadow-2xl
               blurRadius: _isHovering ? 24 : 10,
               offset: Offset(0, _isHovering ? 12 : 4),
@@ -217,7 +217,7 @@ class _ProjectCardState extends State<ProjectCard> {
                           begin: Alignment.bottomCenter,
                           end: Alignment.topCenter,
                           colors: [
-                            Colors.black.withOpacity(0.7), // from-black/60
+                            Colors.black.withValues(alpha: 0.7), // from-black/60
                             Colors.transparent,
                           ],
                         ),

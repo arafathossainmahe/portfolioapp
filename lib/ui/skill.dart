@@ -154,10 +154,10 @@ class HeroSection extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 16, vertical: 8),
                       decoration: BoxDecoration(
-                        color: Colors.purple.withOpacity(0.2), // purple-500/20
+                        color: Colors.purple.withValues(alpha: 0.2), // purple-500/20
                         borderRadius: BorderRadius.circular(999), // rounded-full
                         border: Border.all(
-                            color: Colors.purple.shade500.withOpacity(0.3)),
+                            color: Colors.purple.shade500.withValues(alpha: 0.3)),
                       ),
                       child: Text(
                         'Available for work',
@@ -323,7 +323,7 @@ class _GradientButtonState extends State<GradientButton> {
             boxShadow: _isHovering
                 ? [
               BoxShadow(
-                color: const Color(0xFF8B5CF6).withOpacity(0.5),
+                color: const Color(0xFF8B5CF6).withValues(alpha: 0.5),
                 blurRadius: 15,
                 offset: const Offset(0, 5),
               ),
@@ -369,7 +369,7 @@ class OutlineButton extends StatelessWidget {
           foregroundColor: Colors.white,
           side: BorderSide(
             // Tailwind: border border-purple-500/50
-            color: const Color(0xFF8B5CF6).withOpacity(0.5),
+            color: const Color(0xFF8B5CF6).withValues(alpha: 0.5),
           ),
           // Tailwind: hover:bg-purple-500/10
           backgroundColor: Colors.transparent,
@@ -601,7 +601,7 @@ class _SkillCategoryCardState extends State<SkillCategoryCard> {
             boxShadow: _isHovering
                 ? [
               BoxShadow(
-                color: Colors.purple.withOpacity(0.3), // Purple-toned shadow
+                color: Colors.purple.withValues(alpha: 0.3), // Purple-toned shadow
                 blurRadius: 20,
                 offset: const Offset(0, 5),
               )
@@ -609,7 +609,7 @@ class _SkillCategoryCardState extends State<SkillCategoryCard> {
                 : [],
             border: Border.all(
               color: _isHovering
-                  ? const Color(0xFFa855f7).withOpacity(0.5)
+                  ? const Color(0xFFa855f7).withValues(alpha: 0.5)
                   : Colors.transparent, // Subtle border on hover
               width: 1.0,
             )

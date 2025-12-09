@@ -324,7 +324,7 @@ class __SubmitButtonState extends State<_SubmitButton> {
           boxShadow: _isHovering
               ? [
             BoxShadow(
-              color: const Color(0xFFa855f7).withOpacity(0.5),
+              color: const Color(0xFFa855f7).withValues(alpha: 0.5),
               blurRadius: 10,
               spreadRadius: 2,
             ),
@@ -337,7 +337,7 @@ class __SubmitButtonState extends State<_SubmitButton> {
           color: Colors.transparent, // Important for showing the gradient background
           elevation: 0,
           hoverElevation: 0,
-          splashColor: Colors.white.withOpacity(0.2),
+          splashColor: Colors.white.withValues(alpha: 0.2),
           child: const Text(
             "Send Message",
             style: TextStyle(
